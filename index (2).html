@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexia y Nico | Cierre integrador: del diagnóstico a la pregunta de investigación</title>
+<style>
+:root{--navy:#123b68;--blue:#1769aa;--gold:#efbd50;--ink:#203040;--muted:#627386;--paper:#fff;--line:#d9e3eb}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f6;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.app{max-width:1050px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--navy);font-weight:800}
+.sub{font-size:.78rem;letter-spacing:.12em;color:#56718a}
+.progress{height:7px;background:#d8e2eb;border-radius:20px;margin:12px 0 18px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--gold);transition:.3s}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 35px #163c5a12;margin-bottom:18px}.scene-wrap{position:relative;min-height:205px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#dbe8f1 0%,#b8d0df 52%,#8eafc4 100%);margin:14px 0 18px;box-shadow:0 12px 28px #18364b1c}.scene-wrap:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 25%,#ffffff88 0 8%,transparent 8.5%),linear-gradient(0deg,#123b6830,transparent 55%)}.scene-title{position:absolute;top:14px;left:14px;background:#ffffffed;color:var(--navy);padding:7px 11px;border-radius:10px;font-size:.82rem;font-weight:850}.scene-art{position:absolute;right:8%;bottom:0;width:42%;height:75%;border-radius:48% 48% 0 0;background:#ffffff45;border:1px solid #ffffff80}.character{position:absolute;bottom:3%;display:flex;align-items:end;gap:8px;pointer-events:none}.character.lexia{left:9%}.character.nico{left:27%}.person{width:64px;height:90px;position:relative;filter:drop-shadow(0 4px 4px #0005)}.person .head{position:absolute;top:0;left:17px;width:32px;height:34px;border-radius:45% 45% 48% 48%;background:#bd805e;border:2px solid #fff}.person .hair{position:absolute;top:-3px;left:15px;width:36px;height:18px;border-radius:20px 20px 7px 7px;background:#30231f;z-index:2}.person .body{position:absolute;top:31px;left:8px;width:50px;height:58px;border-radius:18px 18px 8px 8px;background:#1769aa;border:2px solid white}.person.nico .body{background:#d6a64b}.person.nico .hair{background:#30231f}.person.nico .head{background:#9b674b}.person-name{background:#ffffffed;border-radius:8px;padding:4px 8px;font-size:.78rem;font-weight:850;color:var(--navy);margin-bottom:4px}.consultant-mark{position:absolute;right:9%;bottom:14px;background:#123b68;color:#fff;border:2px solid #fff;border-radius:14px;padding:10px 13px;font-weight:800;box-shadow:0 5px 15px #0002}.consultant-mark span{display:block;color:#ffdb86;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+h1,h2{color:var(--navy);line-height:1.12;margin:.25em 0 .55em}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:clamp(1.45rem,3vw,2rem)}
+h3{color:var(--navy);margin:.9em 0 .4em}
+p{margin:.6em 0}
+.eyebrow,.p2-kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:850}
+.hero{background:linear-gradient(120deg,#123b68,#246c9c);color:#fff;overflow:hidden}
+.hero h1{color:#fff}.hero p{color:#eaf4fa;max-width:790px}.hero .eyebrow{color:#ffdb86}
+button{border:0;border-radius:11px;padding:11px 17px;background:var(--navy);color:white;font:700 .95rem system-ui;cursor:pointer}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#e7eff5;color:var(--navy)}
+.hidden{display:none!important}
+.howto{margin:16px 0;border:1px solid #ffffff55;background:#ffffff12;border-radius:12px;padding:12px 15px}
+.howto summary{cursor:pointer;font-weight:800}.howto ul{margin:8px 0;padding-left:22px}
+.dialogue{margin-top:14px;background:#f2f7fb;border:1px solid #dce7ef;border-radius:14px;padding:15px;display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start}
+.portrait{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#dcecf7;color:var(--navy);font-weight:900;font-size:1.1rem}
+.dialogue strong{color:var(--navy)}.dialogue p{margin:0}
+.source{background:#f5f9fc;border:1px solid #d7e4ed;padding:16px;border-radius:12px;margin:14px 0}
+.source blockquote{margin:8px 0;color:#173b5b;font-weight:750;font-size:1.12rem}
+.tag{display:inline-block;border-radius:30px;background:#e6f1f8;color:#155b8f;padding:4px 9px;font-size:.74rem;font-weight:850}
+.small,.note{font-size:.88rem;color:var(--muted)}
+.note{background:#fff8e9;border-left:4px solid var(--gold);padding:11px 13px;border-radius:8px}
+a{color:#145f99;font-weight:650;overflow-wrap:anywhere}
+.choices{display:grid;gap:9px;margin:14px 0}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}
+.choice input{margin-top:5px;accent-color:var(--blue)}
+.feedback{padding:12px;border-radius:11px;background:#fff5df;border:1px solid #efd99e;margin-top:12px}
+.feedback.good{background:#eef7f2;border-color:#c9e4d4}
+.field{display:block;color:var(--navy);font-weight:750;margin:12px 0 4px}
+textarea,input[type=text]{width:100%;border:1px solid #c9d7e1;border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.actions,.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mini-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfdff}
+.kicker{color:#a66a24;font-size:.78rem;letter-spacing:.12em;font-weight:850}
+.progress-label{font-weight:800;color:var(--navy)}
+@media(max-width:650px){.app{padding:10px}.dialogue{grid-template-columns:40px 1fr}.portrait{width:40px;height:40px}.actions button,.footer button{width:100%}}
+body{background:#0b2540 radial-gradient(#ffffff16 1.4px,transparent 1.5px) 0 0/25px 25px;font-family:'Trebuchet MS',system-ui,Arial,sans-serif}
+.top,.top .sub{color:#fff}.top .sub{color:#a8c7df}.progress{height:12px;background:#ffffff1f;border:2px solid #ffffff44}.bar{background:repeating-linear-gradient(-45deg,var(--gold) 0 10px,#ffe08a 10px 20px)}
+.panel{border:3px solid var(--navy);box-shadow:7px 7px 0 var(--gold),0 26px 50px #0007;animation:ap .3s}@keyframes ap{from{opacity:.3;transform:translateY(6px)}}
+.hero{background:radial-gradient(circle at 85% 10%,#22d3ee40,transparent 45%),linear-gradient(135deg,#0e2a47,#1769aa);border-color:#fff}
+button{background:var(--gold);color:var(--navy);border-radius:30px;padding:12px 24px;font:800 1rem 'Trebuchet MS',Arial;box-shadow:0 4px 0 #b98a1c;transition:.15s}button:hover{transform:translateY(-2px);filter:none}button:active{transform:translateY(2px);box-shadow:0 1px 0 #b98a1c}.secondary{background:#e7eff5;box-shadow:0 4px 0 #b7c6d3}#mu{padding:5px 12px;font-size:.8rem}
+.scene-wrap{min-height:300px;background:#0e2a47;border:3px solid var(--navy);box-shadow:0 14px 30px #0e2a4766}.scene-wrap:before{display:none}.scene-wrap .bg{position:absolute;inset:0;width:100%;height:100%}.chars{position:absolute;left:7%;bottom:0;height:82%;display:flex;gap:4px;align-items:end}.chars svg{height:100%;width:auto;filter:drop-shadow(0 12px 8px #0008);animation:fl 4s ease-in-out infinite}.chars svg+svg{animation-delay:-2s}@keyframes fl{50%{transform:translateY(-6px)}}.scene-title{background:var(--gold);color:var(--navy);border-radius:20px;z-index:2}.consultant-mark{z-index:2;background:#0e2a47e6}
+.dialogue{background:#e7f3fb;border:3px solid var(--navy);border-radius:18px;padding:12px;grid-template-columns:54px 1fr;align-items:center}.dialogue.nn{background:#fff2d0}.portrait{width:54px;height:54px;border:3px solid var(--navy);overflow:hidden;background:#fff}.portrait svg{width:100%;height:100%}
+.choice{border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:.15s}.choice:hover{border-color:var(--gold);transform:translateX(3px)}.choice:has(input:checked){border-color:var(--blue);background:#eaf4ff;box-shadow:0 0 0 3px #1769aa33}
+.feedback{animation:ap .3s;border-width:2px;font-weight:600}.feedback.good::before{content:"✔ ";color:#2fa37a}
+.note{border-radius:12px}.source{border:2px solid #b8d0df;border-left:6px solid var(--blue)}
+:focus-visible{outline:3px solid #1769aa;outline-offset:2px}h1:focus,h2:focus{outline:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.challenge{margin:18px 0;padding:17px;border:2px solid #1769aa;border-radius:16px;background:linear-gradient(135deg,#f3f9fd,#fff)}
+.challenge h3{margin-top:0}.challenge .task{padding:12px;margin:9px 0;border:1px solid #cbdbe7;border-radius:12px;background:#fff}
+.challenge .task button{margin:5px 5px 5px 0}.challenge .task button.selected{outline:3px solid #1769aa;background:#fff0c2}
+.challenge .challenge-feedback{margin-top:10px;padding:12px;border-radius:10px;background:#fff4dc;border:1px solid #e7cb83;font-weight:650}
+.challenge-feedback.good{background:#eaf6ef;border-color:#b9ddc8}.scoreline{font-weight:850;color:#1769aa}.pill{display:inline-block;background:#e7eff5;color:#123b68;padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:800}
+
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div>LEXIA + NICO <span class="sub">/ EXPLORA EL DISCURSO</span></div><div class="sub">MÓDULO 3 · NIVEL 3</div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <section class="panel hero screen" id="s0">
+    <div class="eyebrow">Actividad de cierre integrador · Después del tercer módulo</div>
+    <div class="scene-wrap"><div class="scene-title">Centro de consultoría lingüística</div><div class="scene-art"></div><div class="character lexia"><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Lexia</div></div><div class="character nico"><div class="person nico"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Nico</div></div><div class="consultant-mark"><span>Tu nuevo rol</span>Consultor lingüístico</div></div>
+    <h1>Del diagnóstico lingüístico a la pregunta de investigación</h1>
+    <p>¡Te damos la bienvenida al equipo de consultoría lingüística! El Banco Caja Social tiene nuevos mensajes por analizar y necesitamos tu mirada experta. ¿Estás listo para descubrir qué esconden sus palabras?</p>
+    <p>En este nivel asumirás el papel de consultor lingüístico. Junto con Lexia y Nico, practicarás el análisis de piezas reales del Banco Caja Social. Después aplicarás la misma ruta a dos piezas de Bancolombia o del Banco de Bogotá para desarrollar tu aporte al foro.</p>
+    <details class="howto">
+      <summary>¿Cómo se juega?</summary>
+      <ul>
+        <li>Lee cada pieza en su contexto y consulta siempre la fuente original.</li>
+        <li>Resuelve los desafíos y justifica tus respuestas con fragmentos concretos.</li>
+        <li>Registra tus observaciones en el cuaderno del consultor.</li>
+        <li>Al finalizar, descarga tu registro para conservarlo.</li>
+      </ul>
+      <p class="small" style="color:#eaf4fa">Los textos de análisis proceden de publicaciones del Banco Caja Social. Los fragmentos se presentan sin reescritura; se indica la fuente para que puedas consultar la pieza completa.</p>
+    </details>
+    <button onclick="go(1)">Aceptar el encargo →</button>
+  </section>
+
+  <section class="panel screen hidden" id="s1">
+    <div class="eyebrow">Cierre integrador · Se incorpora el consultor</div>
+    <div class="scene-wrap"><div class="scene-title">El equipo está listo</div><div class="scene-art"></div><div class="character lexia"><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Lexia</div></div><div class="character nico"><div class="person nico"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Nico</div></div><div class="consultant-mark"><span>Tu credencial</span>Consultor lingüístico</div></div>
+    <h2>Un equipo, tres miradas</h2>
+    <div class="dialogue"><div class="portrait">L</div><p><strong>Lexia</strong><br>«Ya recorrimos la organización y estudiamos la voz y la formación de las palabras. Ahora vamos a observar cómo se organizan los enunciados y cómo construyen significado».</p></div>
+    <div class="dialogue"><div class="portrait">N</div><p><strong>Nico</strong><br>«Esta vez no basta con reconocer una estructura. Necesitamos explicar qué hace dentro del mensaje y respaldar cada interpretación con una evidencia».</p></div>
+    <div class="dialogue"><div class="portrait">C</div><p><strong>Lexia</strong><br>«Y tú tendrás un papel central: serás nuestro consultor lingüístico. Revisarás las piezas, tomarás decisiones y dejarás constancia de tus hallazgos».</p></div>
+    <div class="note"><strong>Tu misión:</strong> examinar recursos sintácticos y semánticos de mensajes institucionales reales. En este módulo todavía no formularás el problema ni la pregunta de investigación.</div>
+    <div class="actions"><button class="secondary" onclick="go(0)">← Volver</button><button onclick="go(2)">Abrir expediente 1 →</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s2">
+    <div class="eyebrow">Expediente 1 · La sintaxis de la invitación</div>
+    <h2>¿Cómo se construye una invitación?</h2>
+    <p>El primer expediente contiene un mensaje publicado en el sitio oficial del Banco Caja Social. Léelo completo antes de resolver el reto.</p>
+    <div class="source">
+      <span class="tag">Texto institucional auténtico</span>
+      <h3>«Prueba tener tu Cuenta de Ahorros Cuentamiga sin cuota de manejo, con retiros ilimitados sin costo y sin saldo mínimo de apertura»</h3>
+      <p class="small">Fragmento tomado de la publicación oficial sobre la Cuenta de Ahorros Cuentamiga. Se conserva la redacción publicada.</p>
+      <a href="https://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/" target="_blank" rel="noopener">Consultar la página original del Banco Caja Social ↗</a>
+    </div>
+    <div class="dialogue"><div class="portrait">L</div><p><strong>Lexia</strong><br>«Observa el comienzo del enunciado. ¿Qué forma verbal organiza la invitación y cómo se dirige al destinatario?»</p></div>
+    <h3>Reto 1 · Identifica la estructura</h3>
+    <p>¿Qué función cumple la forma verbal «Prueba» en este mensaje?</p>
+    <div class="choices" id="q1">
+      <label class="choice"><input type="radio" name="q1" value="a"> <span>Presenta una acción en modo imperativo y formula una invitación directa al destinatario.</span></label>
+      <label class="choice"><input type="radio" name="q1" value="b"> <span>Narra una acción pasada que el banco ya realizó para sus clientes.</span></label>
+      <label class="choice"><input type="radio" name="q1" value="c"> <span>Describe una característica permanente de la cuenta sin dirigirse al lector.</span></label>
+    </div>
+    <button onclick="check1()">Comprobar respuesta</button>
+    <div id="f1" class="feedback hidden" aria-live="polite"></div>
+    <div class="note"><strong>Para pensar como consultor:</strong> identificar el imperativo es solo el primer paso. Después tendrás que explicar por qué una organización puede elegir esa forma para presentar una oferta.</div>
+    <div class="actions"><button class="secondary" onclick="go(1)">← Volver</button><button id="n2" disabled onclick="go(3)">Continuar →</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s3">
+    <div class="eyebrow">Expediente 1 · Segunda pista</div>
+    <h2>La estructura también organiza la información</h2>
+    <div class="source">
+      <span class="tag">Misma fuente oficial</span>
+      <blockquote>«Prueba tener una Cuenta de Ahorros sin costo»</blockquote>
+      <blockquote>«Prueba enviar y recibir plata Bre-B»</blockquote>
+      <blockquote>«Prueba pagar tus recibos automáticamente»</blockquote>
+      <p class="small">Tres encabezados consecutivos de la página institucional consultada. La página puede actualizar sus contenidos; se recomienda abrir el enlace al trabajar el expediente.</p>
+      <a href="https://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/" target="_blank" rel="noopener">Volver a la página original ↗</a>
+    </div>
+    <div class="dialogue"><div class="portrait">N</div><p><strong>Nico</strong><br>«Los tres enunciados comienzan con la misma forma verbal. ¿Qué efecto produce esa repetición en la organización de la información?»</p></div>
+    <h3>Reto 2 · Reconoce el patrón</h3>
+    <div class="choices" id="q2">
+      <label class="choice"><input type="radio" name="q2" value="a"> <span>Un paralelismo sintáctico que presenta varias opciones mediante una estructura recurrente.</span></label>
+      <label class="choice"><input type="radio" name="q2" value="b"> <span>Una comparación explícita entre tres productos con características opuestas.</span></label>
+      <label class="choice"><input type="radio" name="q2" value="c"> <span>Una enumeración de sustantivos que elimina la presencia del destinatario.</span></label>
+    </div>
+    <button onclick="check2()">Comprobar respuesta</button>
+    <div id="f2" class="feedback hidden" aria-live="polite"></div>
+    <label class="field" for="syntaxNote">Registra una observación: ¿qué aporta esta repetición a la presentación de las opciones?</label>
+    <textarea id="syntaxNote" placeholder="Escribe una observación sustentada en los enunciados..."></textarea>
+    <div class="actions"><button class="secondary" onclick="go(2)">← Volver</button><button id="n3" disabled onclick="go(4)">Continuar →</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s4">
+    <div class="eyebrow">Expediente 2 · El significado de «Banco Amigo»</div>
+    <h2>¿Qué significa ser un banco amigo?</h2>
+    <p>Ahora cambia la pregunta. No vamos a clasificar verbos, sino a examinar el significado que construye una expresión central de la identidad verbal del banco.</p>
+    <div class="source">
+      <span class="tag">Comunicación comercial para empresarios</span>
+      <blockquote>«Prueba tener un Banco Amigo»</blockquote>
+      <p class="small">La página oficial dirigida a empresarios usa la expresión al presentar beneficios y acompañamiento para la gestión financiera del negocio. El sentido debe interpretarse desde ese contexto y no como una afirmación literal de amistad.</p>
+      <a href="https://www.bancocajasocial.com/comunicaciones/un-banco-amigo-empresarios/" target="_blank" rel="noopener">Consultar página oficial sobre Banco Amigo ↗</a>
+    </div>
+    <div class="dialogue"><div class="portrait">L</div><p><strong>Lexia</strong><br>«Un banco no es literalmente una persona amiga. Entonces, ¿qué sentido adquiere aquí la palabra “amigo”?»</p></div>
+    <h3>Reto 3 · Interpreta la expresión</h3>
+    <div class="choices" id="q3">
+      <label class="choice"><input type="radio" name="q3" value="a"> <span>Se usa con un sentido figurado para asociar la entidad con cercanía y acompañamiento en la gestión financiera.</span></label>
+      <label class="choice"><input type="radio" name="q3" value="b"> <span>Indica que el banco es una persona que mantiene una amistad privada con cada cliente.</span></label>
+      <label class="choice"><input type="radio" name="q3" value="c"> <span>Funciona como un término técnico que nombra un tipo específico de cuenta bancaria.</span></label>
+    </div>
+    <button onclick="check3()">Comprobar respuesta</button>
+    <div id="f3" class="feedback hidden" aria-live="polite"></div>
+    <div class="note">La interpretación debe considerar el contexto de la campaña. No basta con asociar «amigo» con una definición de diccionario: hay que explicar qué idea proyecta la expresión en este mensaje institucional.</div>
+    <div class="actions"><button class="secondary" onclick="go(3)">← Volver</button><button id="n4" disabled onclick="go(5)">Continuar →</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s5">
+    <div class="eyebrow">Expediente 2 · El significado en contexto</div>
+    <h2>De la frase a la promesa</h2>
+    <div class="source">
+      <span class="tag">Texto institucional auténtico</span>
+      <blockquote>«Impulsa tu negocio y prueba tener un Banco Amigo que te apoye a organizar tus finanzas, tener más control de forma segura y sencilla»</blockquote>
+      <p class="small">Fragmento de la página oficial dirigida a empresarios y negocios.</p>
+      <a href="https://www.bancocajasocial.com/comunicaciones/un-banco-amigo-empresarios/" target="_blank" rel="noopener">Consultar la página original ↗</a>
+    </div>
+    <div class="dialogue"><div class="portrait">N</div><p><strong>Nico</strong><br>«Aquí el banco no solo se presenta como amigo. El mensaje relaciona esa idea con acciones concretas para el negocio. ¿Qué promesa se construye?»</p></div>
+    <h3>Reto 4 · Distingue lo explícito y lo sugerido</h3>
+    <div class="choices" id="q4">
+      <label class="choice"><input type="radio" name="q4" value="a"> <span>Explícitamente ofrece apoyo para organizar las finanzas y tener más control; la expresión «Banco Amigo» sugiere cercanía y acompañamiento.</span></label>
+      <label class="choice"><input type="radio" name="q4" value="b"> <span>Explícitamente promete amistad personal; los beneficios financieros aparecen como una idea secundaria sin relación.</span></label>
+      <label class="choice"><input type="radio" name="q4" value="c"> <span>Explícitamente garantiza que todos los negocios aumentarán sus ganancias sin importar sus condiciones.</span></label>
+    </div>
+    <button onclick="check4()">Comprobar respuesta</button>
+    <div id="f4" class="feedback hidden" aria-live="polite"></div>
+    <label class="field" for="semanticNote">Como consultor, explica con tus palabras qué relación establece el mensaje entre «Banco Amigo» y el apoyo financiero.</label>
+    <textarea id="semanticNote" placeholder="Explica la interpretación y señala las palabras que la sustentan..."></textarea>
+    <div class="actions"><button class="secondary" onclick="go(4)">← Volver</button><button id="n5" disabled onclick="go(6)">Continuar →</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s6">
+    <div class="eyebrow">Cierre del encargo · Cuaderno del consultor</div>
+    <h2>Registra tus hallazgos</h2>
+    <p>Un consultor no entrega solo respuestas: deja evidencia de lo que observó y explica cómo llegó a sus interpretaciones. Completa tu registro antes de cerrar el expediente.</p>
+    <label class="field" for="name">Nombre del consultor</label>
+    <input id="name" type="text" placeholder="Escribe tu nombre">
+    <label class="field" for="finalSyntax">Hallazgo sintáctico: ¿qué recurso identificaste y en qué fragmento aparece?</label>
+    <textarea id="finalSyntax" placeholder="Incluye el fragmento y explica su función en el mensaje..."></textarea>
+    <label class="field" for="finalSemantic">Hallazgo semántico: ¿qué significado explícito o sugerido identificaste?</label>
+    <textarea id="finalSemantic" placeholder="Incluye la expresión y explica cómo la interpretas en contexto..."></textarea>
+    <label class="field" for="critical">Una pregunta crítica: ¿qué necesitarías revisar antes de afirmar que el mensaje produce un efecto determinado en sus destinatarios?</label>
+    <textarea id="critical" placeholder="Por ejemplo: ¿qué evidencias de recepción o comprensión harían falta?..."></textarea>
+    <div class="note"><strong>Recuerda:</strong> el análisis del texto permite formular interpretaciones fundamentadas, pero no demuestra por sí solo cómo reaccionaron los destinatarios. Para afirmar efectos en el público harían falta otras evidencias.</div>
+    <div class="actions">
+      <button onclick="downloadNotebook()">Descargar cuaderno del consultor</button>
+      <button class="secondary" onclick="go(5)">← Volver al expediente</button>
+    </div>
+    <div id="saved" class="feedback hidden" aria-live="polite">Tu cuaderno está listo para descargar.</div>
+  </section>
+  <p class="small" style="text-align:center">LEXIA + NICO · EXPLORA EL DISCURSO EN EL ÁMBITO ORGANIZACIONAL</p>
+
+  <section class="panel screen hidden" id="s7">
+    <div class="eyebrow">Nueva misión · Archivo documental</div>
+    <div class="scene-wrap" data-scene="archive"><div class="scene-title">Sala de archivos · Evidencias auténticas</div></div>
+    <h2>Primero practicamos: un caso guiado</h2>
+    <p>Lexia y Nico han reunido documentos publicados en los canales oficiales del Banco Caja Social. Este es un caso de entrenamiento para practicar el diagnóstico. Atención: el corpus de tu actividad final en el foro será de Bancolombia o del Banco de Bogotá, como indica la guía del módulo.</p>
+    <div class="dialogue"><div class="portrait"></div><p><strong>Lexia</strong><br>En los expedientes anteriores observaste la sintaxis y la semántica. Ahora necesitamos comparar mensajes, reconocer decisiones lingüísticas y preguntarnos qué problema de investigación podría surgir de esas evidencias.</p></div>
+    <div class="card-grid">
+      <article class="mini-card">
+        <div class="kicker">EXPEDIENTE A · COMUNICACIÓN COMERCIAL</div>
+        <h3>Cuenta de Ahorros Cuentamiga: beneficios y condiciones</h3>
+        <p class="small">Página oficial de comunicaciones. Consulta el contenido completo y revisa los encabezados, beneficios, instrucciones y testimonios que aparecen en la pieza.</p>
+        <div class="source"><span class="tag">Fragmento literal</span><blockquote>«Prueba tener tu Cuenta de Ahorros Cuentamiga sin cuota de manejo, con retiros ilimitados sin costo y sin saldo mínimo de apertura».</blockquote></div>
+        <a href="https://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/" target="_blank" rel="noopener">Abrir publicación oficial ↗</a>
+      </article>
+      <article class="mini-card">
+        <div class="kicker">EXPEDIENTE B · COMUNICACIÓN DE SERVICIO</div>
+        <h3>Términos de uso de WhatsApp</h3>
+        <p class="small">Documento institucional que distingue tres modalidades. El fragmento citado corresponde específicamente a «Comunicación Digital y Soporte», no a todas las conversaciones de WhatsApp.</p>
+        <div class="source"><span class="tag">Fragmento literal</span><blockquote>«Espacio destinado a la difusión de mensajes promocionales sobre los productos y servicios del Banco, sin posibilidad de respuesta por parte del consumidor financiero. Su objetivo es impulsar los productos digitales y brindar asesoría digital, brindando una mejor experiencia».</blockquote></div>
+        <a href="https://www.bancocajasocial.com/informacion-de-interes/terminos-y-condiciones-uso-whatsapp/" target="_blank" rel="noopener">Abrir documento oficial ↗</a>
+      </article>
+      <article class="mini-card">
+        <div class="kicker">EXPEDIENTE C · INFORMACIÓN AL CLIENTE</div>
+        <h3>Preguntas frecuentes de mis productos</h3>
+        <p class="small">Sección institucional que organiza consultas y respuestas sobre tarjetas, cuentas, canales y procedimientos.</p>
+        <div class="source"><span class="tag">Fragmento literal</span><blockquote>«Aquí encontrará información para aclarar sus inquietudes sobre nuestros productos y servicios. Si necesita algo adicional, puede acudir a nuestros canales de atención, los cuales se encuentran en la parte inferior derecha de su pantalla. Haga clic en el ícono del teléfono y listo».</blockquote></div>
+        <a href="https://www.bancocajasocial.com/informacion-de-interes/preguntas-frecuentes/preguntas-frecuentes-de-mis-productos/" target="_blank" rel="noopener">Abrir sección oficial ↗</a>
+      </article>
+    </div>
+    <div class="note"><strong>Protocolo del caso guiado:</strong> registra el título, el canal, el propósito comunicativo, la fecha visible (si aparece) y el fragmento exacto. Este registro te sirve para practicar con Banco Caja Social; no reemplaza la selección del corpus para el foro. No atribuyas a la entidad intenciones que el documento no declara.</div>
+    <label class="field" for="sourceLog">Registro de las fuentes consultadas</label>
+    <textarea id="sourceLog" rows="5" placeholder="Registra las fuentes del caso guiado: título; canal; propósito comunicativo; fecha visible o fecha de consulta; fragmento exacto. Después realizarás un registro aparte de las dos piezas de Bancolombia o Banco de Bogotá que elijas para el foro."></textarea>
+    <p class="small">Este registro se conservará en tu cuaderno descargable y corresponde únicamente al ejercicio de práctica con Banco Caja Social.</p>
+    <div class="dialogue nn"><div class="portrait"></div><p><strong>Nico</strong><br>¡Tenemos tres tipos de comunicación! Pero todavía no podemos decir que una está mal escrita. Primero debemos observar, comparar y sustentar cada afirmación con palabras del documento.</p></div>
+    <div class="actions"><button class="secondary" onclick="go(6)">Volver al cuaderno</button><button onclick="go(8)">Entrar al laboratorio de diagnóstico</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s8">
+    <div class="eyebrow">Misión 2 · Laboratorio de diagnóstico</div>
+    <div class="scene-wrap" data-scene="lab"><div class="scene-title">Laboratorio de análisis · Mesa de evidencias</div></div>
+    <h2>¿Qué fenómeno merece investigarse?</h2>
+    <p>Un diagnóstico lingüístico no consiste en decir que un texto «no se entiende» o «está mal». Consiste en identificar un fenómeno observable, delimitar dónde aparece y explicar por qué merece atención.</p>
+    <div class="source"><span class="tag">Evidencia A · Publicación comercial</span><blockquote>«Prueba tener tu Cuenta de Ahorros Cuentamiga sin cuota de manejo, con retiros ilimitados sin costo y sin saldo mínimo de apertura».</blockquote><a href="https://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/" target="_blank" rel="noopener">Consultar contexto original ↗</a></div>
+    <div class="source"><span class="tag">Evidencia B · Documento de servicio</span><blockquote>«Espacio destinado a la difusión de mensajes promocionales sobre los productos y servicios del Banco, sin posibilidad de respuesta por parte del consumidor financiero. Su objetivo es impulsar los productos digitales y brindar asesoría digital, brindando una mejor experiencia».</blockquote><a href="https://www.bancocajasocial.com/informacion-de-interes/terminos-y-condiciones-uso-whatsapp/" target="_blank" rel="noopener">Consultar contexto original ↗</a></div>
+    <h3>Selecciona los focos que sí pueden observarse en los fragmentos</h3>
+    <p class="small">Puedes marcar más de uno. Después tendrás que escoger uno y justificarlo con evidencia.</p>
+    <div class="choices" id="diagnosisChoices">
+      <label class="choice"><input type="checkbox" name="diag" value="La construcción de instrucciones y formas verbales dirigidas al destinatario."> La construcción de instrucciones y formas verbales dirigidas al destinatario.</label>
+      <label class="choice"><input type="checkbox" name="diag" value="La relación entre el vocabulario institucional y la cercanía que proyecta el mensaje."> La relación entre el vocabulario institucional y la cercanía que proyecta el mensaje.</label>
+      <label class="choice"><input type="checkbox" name="diag" value="La organización de la información y la precisión de las condiciones comunicadas."> La organización de la información y la precisión de las condiciones comunicadas.</label>
+      <label class="choice"><input type="checkbox" name="diag" value="La reacción emocional real de todos los clientes ante la campaña."> La reacción emocional real de todos los clientes ante la campaña.</label>
+    </div>
+    <button type="button" onclick="evaluateDiagnosis()">Comprobar mi selección</button>
+    <div id="diagFeedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="challenge" id="challengeDiag">
+      <span class="pill">Reto de decisión 1 · Evidencia o suposición</span>
+      <h3>Elige qué puede afirmar un consultor</h3>
+      <p>El fragmento de WhatsApp dice: «sin posibilidad de respuesta por parte del consumidor financiero».</p>
+      <div class="task">
+        <p><strong>¿Cuál de estas conclusiones está respaldada directamente por el texto?</strong></p>
+        <button type="button" onclick="diagGame('a')">A. El documento define un espacio de difusión promocional sin posibilidad de respuesta.</button>
+        <button type="button" onclick="diagGame('b')">B. Los clientes se sienten ignorados y desconfían del banco.</button>
+        <button type="button" onclick="diagGame('c')">C. Todos los mensajes de WhatsApp del banco impiden responder.</button>
+        <div id="diagGameFb" class="challenge-feedback hidden" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Ahora identifica el nivel que estudiarías si analizas la expresión «sin posibilidad de respuesta» en relación con el propósito del canal.</strong></p>
+        <button type="button" onclick="levelGame('prag')">Pragmático</button>
+        <button type="button" onclick="levelGame('morf')">Morfológico</button>
+        <button type="button" onclick="levelGame('fono')">Fonológico</button>
+        <div id="levelGameFb" class="challenge-feedback hidden" aria-live="polite"></div>
+      </div>
+      <p class="scoreline" id="diagScore">Resuelve los dos retos para completar esta estación.</p>
+    </div>
+    <label class="field" for="diagEvidence">Mi diagnóstico provisional: ¿qué fenómeno lingüístico observo y en qué fragmento concreto?</label>
+    <textarea id="diagEvidence" placeholder="Nombra el fenómeno, copia una evidencia breve y explica qué aspecto del mensaje merece analizarse."></textarea>
+    <label class="field" for="diagScope">Delimitación inicial: ¿en qué pieza, sección, canal o conjunto de mensajes lo estudiarías?</label>
+    <textarea id="diagScope" placeholder="Para el caso guiado, puedes delimitar encabezados e instrucciones de la publicación comercial. En el foro, delimita las dos piezas recientes que hayas elegido de Bancolombia o Banco de Bogotá."></textarea>
+    <div class="note">Importante: la opción sobre la reacción emocional real no se puede concluir a partir de estos fragmentos. Para estudiar recepción o efectos necesitarías datos de destinatarios, por ejemplo entrevistas, encuestas o pruebas de comprensión.</div>
+    <div class="actions"><button class="secondary" onclick="go(7)">Volver al archivo</button><button onclick="go(9)">Delimitar el problema</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s9">
+    <div class="eyebrow">Misión 3 · Taller de investigación</div>
+    <div class="scene-wrap" data-scene="workshop"><div class="scene-title">Taller de delimitación · Muro de hipótesis</div></div>
+    <h2>Del hallazgo al problema: fin, adversidad y causa raíz</h2>
+    <div class="dialogue"><div class="portrait"></div><p><strong>Lexia</strong><br>Un hallazgo no es todavía un problema. Para construirlo debes explicar qué sucede en los mensajes, dónde lo observas, a quién o a qué situación comunicativa concierne y qué aspecto aún necesita comprenderse.</p></div>
+    <div class="card-grid">
+      <div class="mini-card"><h3>1. Fin o meta comunicativa</h3><p>¿Qué busca lograr la organización con su discurso y qué ideal comunicativo persigue?</p></div>
+      <div class="mini-card"><h3>2. Adversidad</h3><p>¿Qué tensión o debilidad lingüística concreta se observa en las piezas? Introdúcela con «sin embargo» o «no obstante».</p></div>
+      <div class="mini-card"><h3>3. Causa raíz o vacío</h3><p>¿Qué se desconoce sobre el fenómeno y por qué hace falta investigarlo? Puedes introducirlo con «dado que» o «debido a».</p></div>
+    </div>
+    <div class="challenge">
+      <span class="pill">Reto de decisión 2 · Arquitectura del problema</span>
+      <h3>Un problema no se construye empezando por la causa</h3>
+      <p>Lexia te presenta tres piezas. Selecciona el orden que permite pasar de la meta al vacío de conocimiento.</p>
+      <div class="task">
+        <button type="button" onclick="orderGame('abc')">Meta → adversidad → vacío de conocimiento</button>
+        <button type="button" onclick="orderGame('bac')">Adversidad → meta → solución</button>
+        <button type="button" onclick="orderGame('cab')">Vacío → solución → meta</button>
+        <div id="orderGameFb" class="challenge-feedback hidden" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Detecta el salto lógico:</strong> «El mensaje contiene una oración extensa; por eso los clientes no lo comprenden».</p>
+        <button type="button" onclick="leapGame('a')">Es válido: la extensión demuestra falta de comprensión.</button>
+        <button type="button" onclick="leapGame('b')">No es válido: describe un rasgo textual, pero atribuye un efecto sin datos.</button>
+        <div id="leapGameFb" class="challenge-feedback hidden" aria-live="polite"></div>
+      </div>
+    </div>
+    <label class="field" for="problemSituation">Fin o meta comunicativa: describe el propósito estratégico o ideal discursivo de la organización.</label>
+    <textarea id="problemSituation" placeholder="La organización busca... mediante... Su propósito comunicativo es..."></textarea>
+    <label class="field" for="problemDelimitation">Adversidad: presenta el hallazgo lingüístico que contrasta con la meta comunicativa.</label>
+    <textarea id="problemDelimitation" placeholder="Sin embargo, en las piezas seleccionadas se observa... La evidencia concreta es... El análisis se delimita a..."></textarea>
+    <label class="field" for="problemGap">Causa raíz o vacío de conocimiento: explica qué se desconoce sobre el fenómeno y qué necesita establecer la investigación.</label>
+    <textarea id="problemGap" placeholder="Dado que todavía no se ha establecido... sobre este fenómeno, es necesario investigar..."></textarea>
+    <div class="note"><strong>Integra los tres componentes en un solo párrafo:</strong> fin o meta + «sin embargo» + adversidad lingüística + «dado que» o «debido a» + causa raíz o vacío de conocimiento. La delimitación del corpus debe quedar clara. No afirmes que los clientes se confunden, no entienden o reaccionan de cierta manera si no tienes datos que lo demuestren.</div>
+    <label class="field" for="problemIntegrated">Ahora redacta el planteamiento integrado del problema en un solo párrafo.</label>
+    <textarea id="problemIntegrated" placeholder="En [contexto], la organización busca... Sin embargo, en [piezas delimitadas] se observa... Dado que aún se desconoce... resulta necesario investigar..."></textarea>
+    <div class="note">Comprueba que el párrafo incluya los tres componentes y que la causa raíz exprese un vacío de conocimiento, no una solución anticipada.</div>
+    <div class="actions"><button class="secondary" onclick="go(8)">Volver al diagnóstico</button><button onclick="go(10)">Construir la pregunta</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s10">
+    <div class="eyebrow">Misión 4 · Brújula de preguntas</div>
+    <div class="scene-wrap" data-scene="observatory"><div class="scene-title">Observatorio de preguntas · Brújula investigativa</div></div>
+    <h2>Una pregunta que sí se pueda investigar</h2>
+    <p>La pregunta debe corresponder al diagnóstico y al problema delimitado. No debe prometer demostrar algo que el corpus o el método no pueden responder.</p>
+    <div class="card-grid">
+      <div class="mini-card"><h3>Orientación conceptual</h3><p>Explora cómo se construye o representa un concepto, una categoría o un significado.</p></div>
+      <div class="mini-card"><h3>Orientación teórica</h3><p>Busca establecer relaciones entre dos o más variables o determinar por qué ocurre un fenómeno.</p></div>
+      <div class="mini-card"><h3>Orientación aplicada</h3><p>Busca determinar qué método, estrategia o recurso permite resolver una adversidad comunicativa.</p></div>
+    </div>
+    <div class="challenge">
+      <span class="pill">Reto de decisión 3 · Brújula investigativa</span>
+      <h3>¿Qué tipo de pregunta corresponde a cada propósito?</h3>
+      <p>Lee cada propósito y selecciona su orientación. La clasificación depende del conocimiento que se busca producir.</p>
+      <div class="task"><strong>1. Caracterizar los recursos de cercanía en mensajes institucionales.</strong><br>
+        <button type="button" onclick="typeGame(1,'conceptual')">Conceptual</button><button type="button" onclick="typeGame(1,'teorica')">Teórica</button><button type="button" onclick="typeGame(1,'aplicada')">Aplicada</button><div id="typeFb1" class="challenge-feedback hidden"></div>
+      </div>
+      <div class="task"><strong>2. Establecer la relación entre el uso de tecnicismos financieros y la comprensión de un grupo de usuarios.</strong><br>
+        <button type="button" onclick="typeGame(2,'conceptual')">Conceptual</button><button type="button" onclick="typeGame(2,'teorica')">Teórica</button><button type="button" onclick="typeGame(2,'aplicada')">Aplicada</button><div id="typeFb2" class="challenge-feedback hidden"></div>
+      </div>
+      <div class="task"><strong>3. Evaluar qué estrategia de reformulación mejora la precisión de las instrucciones digitales.</strong><br>
+        <button type="button" onclick="typeGame(3,'conceptual')">Conceptual</button><button type="button" onclick="typeGame(3,'teorica')">Teórica</button><button type="button" onclick="typeGame(3,'aplicada')">Aplicada</button><div id="typeFb3" class="challenge-feedback hidden"></div>
+      </div>
+    </div>
+    <label class="field" for="questionType">¿Qué orientación tendrá tu pregunta?</label>
+    <select id="questionType">
+      <option value="">Selecciona una orientación</option>
+      <option>Conceptual</option><option>Teórica</option><option>Aplicada</option>
+    </select>
+    <label class="field" for="researchQuestion">Formula tu pregunta de investigación</label>
+    <textarea id="researchQuestion" placeholder="¿Cómo se manifiesta / caracteriza / relaciona [fenómeno] en las dos piezas seleccionadas de [Bancolombia o Banco de Bogotá] publicadas en [periodo]?"></textarea>
+    <label class="field" for="questionRationale">Justifica la correspondencia entre diagnóstico, problema y pregunta.</label>
+    <textarea id="questionRationale" placeholder="Esta pregunta se deriva del diagnóstico porque... Se delimita a... y puede abordarse mediante..."></textarea>
+    <h3>Verifica tu pregunta antes de avanzar</h3>
+    <div class="choices">
+      <label class="choice"><input type="checkbox" id="qc1"> Se relaciona directamente con el fenómeno lingüístico diagnosticado.</label>
+      <label class="choice"><input type="checkbox" id="qc2"> Delimita el corpus, el contexto o el aspecto que se estudiará.</label>
+      <label class="choice"><input type="checkbox" id="qc3"> Puede responderse con evidencias y un procedimiento de investigación.</label>
+      <label class="choice"><input type="checkbox" id="qc4"> No presupone resultados ni atribuye efectos sin datos.</label>
+    </div>
+    <div class="note">Si tu pregunta busca conocer la comprensión, opinión o reacción de los clientes, tendrás que proponer una estrategia de recolección de datos con participantes. La lectura de las publicaciones, por sí sola, no responde esas preguntas.</div>
+    <div class="actions"><button class="secondary" onclick="go(9)">Revisar el problema</button><button onclick="go(11)">Finalizar el entrenamiento</button></div>
+  </section>
+
+  <section class="panel screen hidden" id="s11">
+    <div class="eyebrow">Cierre integrador · Después del recorrido por los módulos</div>
+    <div class="scene-wrap"><div class="scene-title">Centro de consultoría lingüística</div><div class="scene-art"></div><div class="character lexia"><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Lexia</div></div><div class="character nico"><div class="person nico"><div class="hair"></div><div class="head"></div><div class="body"></div></div><div class="person-name">Nico</div></div><div class="consultant-mark"><span>Tu nuevo rol</span>Consultor lingüístico</div></div>
+    <h2>Tu entrenamiento termina aquí. La investigación continúa en el foro.</h2>
+    <div class="dialogue"><div class="portrait"></div><p><strong>Lexia</strong><br>Has retomado herramientas de análisis del discurso y las has puesto en práctica: reconocer un fenómeno lingüístico, distinguir evidencia de suposición, construir un problema y formular una pregunta investigable.</p></div>
+    <div class="dialogue nn"><div class="portrait"></div><p><strong>Nico</strong><br>Ahora debes llevar esa ruta al análisis de una entidad financiera distinta. Entra al foro de discusión académica indicado en las instrucciones de Canvas. Allí comienza tu trabajo independiente.</p></div>
+    <h3>Tu siguiente destino en Canvas</h3>
+    <p><strong>Foro: «Del hallazgo lingüístico a la pregunta de investigación en el sector financiero»</strong></p>
+    <ol>
+      <li><strong>Selecciona la entidad:</strong> Bancolombia o Banco de Bogotá.</li>
+      <li><strong>Rastrea el corpus:</strong> elige dos piezas comunicativas reales y recientes, por ejemplo, un comercial audiovisual, una pieza gráfica de campaña, un fragmento de un informe de sostenibilidad o el texto de bienvenida de la aplicación móvil.</li>
+      <li><strong>Identifica una debilidad lingüística:</strong> analiza las piezas desde los niveles indicados en la guía y sustenta el hallazgo con fragmentos concretos.</li>
+      <li><strong>Publica tu aporte principal en tres bloques:</strong>
+        <ul>
+          <li>Ficha del corpus y hallazgo: entidad, enlaces o descripción de las dos piezas y nivel lingüístico en el que ubicas la adversidad.</li>
+          <li>Planteamiento del problema: un solo párrafo integrado con Fin + Adversidad + Causa raíz o vacío de conocimiento, usando conectores como «sin embargo» y «dado que».</li>
+          <li>Pregunta de investigación: formula una pregunta y señala si es conceptual, teórica o aplicada. Justifica la elección en dos líneas.</li>
+        </ul>
+      </li>
+      <li><strong>Realiza la réplica crítica:</strong> lee las publicaciones de al menos dos compañeros y revisa si sus problemas contienen meta, adversidad y vacío de conocimiento, y si sus preguntas corresponden a la tipología declarada y son viables.</li>
+    </ol>
+    <div class="note"><strong>Importante:</strong> Banco Caja Social fue únicamente el caso guiado de este entrenamiento. No lo uses como entidad para sustituir la selección exigida en el foro. El aporte principal y las dos réplicas se publican directamente en el foro de Canvas, no dentro de este juego.</div>
+    <p class="small">Cierra este recurso y abre el foro del curso en Canvas con el título indicado arriba. La guía del foro contiene las instrucciones completas y las referencias bibliográficas recomendadas.</p>
+    <div class="actions"><button class="secondary" onclick="go(10)">Revisar mi pregunta</button><button onclick="go(0)">Volver al inicio</button></div>
+  </section>
+
+</main>
+<script>
+const total=12;
+function go(n){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+  document.getElementById('bar').style.width=(n/(total-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(q,correct,feedbackId,nextId,correctText,wrongText){
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');
+  const box=document.getElementById(feedbackId);
+  if(!chosen){box.className='feedback';box.textContent='Selecciona una respuesta antes de continuar.';box.classList.remove('hidden');return;}
+  box.classList.remove('hidden');
+  if(chosen.value===correct){box.className='feedback good';box.textContent=correctText;document.getElementById(nextId).disabled=false;}
+  else{box.className='feedback';box.textContent=wrongText;}
+}
+function check1(){answer('q1','a','f1','n2','Correcto. «Prueba» funciona como una forma verbal imperativa dirigida al destinatario. El mensaje adopta una estructura de invitación directa.','Revisa el verbo inicial y pregúntate si el enunciado informa sobre el pasado, describe una característica o interpela al destinatario.');}
+function check2(){answer('q2','a','f2','n3','Correcto. La repetición de «Prueba + infinitivo» crea un patrón sintáctico que organiza varias opciones y refuerza la continuidad entre los encabezados.','Observa qué elemento se repite al comienzo de los tres enunciados y cómo esa recurrencia organiza la presentación de las opciones.');}
+function check3(){answer('q3','a','f3','n4','Correcto. «Banco Amigo» es una expresión figurada que proyecta atributos asociados a la amistad sobre la relación entre la entidad y sus clientes. La campaña la vincula con cercanía y acompañamiento.','Vuelve al contexto de la campaña. El mensaje no presenta al banco como una persona, sino que utiliza «amigo» para construir una asociación de sentido.');}
+function check4(){answer('q4','a','f4','n5','Correcto. El mensaje menciona apoyos concretos para organizar las finanzas y tener más control; «Banco Amigo» aporta una dimensión de cercanía y acompañamiento.','Separa lo que el texto afirma de manera directa de lo que sugiere la expresión «Banco Amigo». No atribuyas garantías que el mensaje no formula.');}
+
+function evaluateDiagnosis(){
+ const selected=[...document.querySelectorAll('input[name="diag"]:checked')].map(x=>x.value);
+ const box=document.getElementById('diagFeedback');
+ box.classList.remove('hidden');
+ const invalid=selected.some(x=>x.includes('reacción emocional'));
+ if(!selected.length){box.className='feedback';box.textContent='Selecciona al menos un foco de análisis.';return;}
+ if(invalid){box.className='feedback';box.textContent='Esa opción no se puede concluir a partir de los fragmentos. Para estudiar reacciones reales necesitarías datos de destinatarios. Vuelve a observar los rasgos presentes en los textos.';return;}
+ box.className='feedback good';
+ box.textContent='Buena selección. Has identificado fenómenos observables en los mensajes. Ahora delimita uno y justifícalo con una cita concreta; no basta con nombrar el fenómeno.';
+}
+
+function gameFeedback(id,msg,good=false){const e=document.getElementById(id);e.classList.remove('hidden','good');e.classList.add('challenge-feedback');if(good)e.classList.add('good');e.textContent=msg;}
+let diagSolved={a:false,b:false};
+function diagGame(v){if(v==='a'){diagSolved.a=true;gameFeedback('diagGameFb','¡Correcto! El fragmento permite describir la función y la condición del canal, no inferir cómo se sienten los clientes.',true)}else{gameFeedback('diagGameFb',v==='b'?'Esa es una reacción atribuida a los clientes; el fragmento no aporta datos de recepción.':'Cuidado: el texto delimita una modalidad específica, no todas las interacciones de WhatsApp.')}}
+function levelGame(v){if(v==='prag'){diagSolved.b=true;gameFeedback('levelGameFb','¡Bien! El análisis pragmático considera el propósito del canal y las condiciones de interacción que establece.',true)}else{gameFeedback('levelGameFb','Revisa el foco: no estás estudiando la forma de las palabras ni sus sonidos, sino el uso del mensaje y la posibilidad de interacción.')}}
+function orderGame(v){if(v==='abc')gameFeedback('orderGameFb','¡Orden correcto! Primero se presenta el propósito, luego la tensión observada y finalmente lo que aún se desconoce.',true);else gameFeedback('orderGameFb','Ese orden rompe la progresión argumentativa. Comienza por la meta, contrástala con la adversidad y cierra con el vacío que justifica investigar.')}
+function leapGame(v){if(v==='b')gameFeedback('leapGameFb','Exacto. La extensión puede describirse en el texto; la comprensión de los clientes exige datos específicos.',true);else gameFeedback('leapGameFb','No necesariamente. Una oración extensa no demuestra por sí sola que alguien no la comprenda.')}
+function typeGame(n,v){const right={1:'conceptual',2:'teorica',3:'aplicada'}[n];const msgs={1:'Busca caracterizar un fenómeno, sus rasgos o sus diferencias.',2:'Busca establecer relaciones entre variables o determinar las causas de un fenómeno.',3:'Busca determinar o evaluar una estrategia para resolver una adversidad comunicativa.'};gameFeedback('typeFb'+n,v===right?'¡Correcto! '+msgs[n]:'Vuelve a leer el propósito: '+msgs[n],v===right)}
+
+function downloadNotebook(){
+ const val=id=>document.getElementById(id)?.value?.trim()||'Sin registro';
+ const content=`CUADERNO DEL CONSULTOR LINGÜÍSTICO\nLEXIA Y NICO · MÓDULO 3: DEL DIAGNÓSTICO A LA PREGUNTA DE INVESTIGACIÓN\n\nConsultor: ${val('name')}\n\nEXPEDIENTE 1 · SINTAXIS\nPieza: “Prueba tener tu Cuenta de Ahorros Cuentamiga sin cuota de manejo, con retiros ilimitados sin costo y sin saldo mínimo de apertura”.\nFuente: https://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/\nObservación sobre la repetición: ${val('syntaxNote')}\nHallazgo sintáctico: ${val('finalSyntax')}\n\nEXPEDIENTE 2 · SEMÁNTICA\nPieza: “Prueba tener un Banco Amigo”.\nFuente: https://www.bancocajasocial.com/comunicaciones/un-banco-amigo-empresarios/\nContexto: la expresión aparece dentro del encabezado principal de una publicación dirigida a empresarios.\nInterpretación: ${val('semanticNote')}\nHallazgo semántico: ${val('finalSemantic')}\n\nPREGUNTA CRÍTICA\n${val('critical')}\n\nREGISTRO DE FUENTES Y EVIDENCIAS\n${val('sourceLog')}\n\nMISIÓN FINAL · DEL DIAGNÓSTICO AL PROBLEMA Y LA PREGUNTA\n\nDiagnóstico provisional: ${val('diagEvidence')}\nDelimitación: ${val('diagScope')}\nSituación problemática: ${val('problemSituation')}\nDelimitación del problema: ${val('problemDelimitation')}\nVacío de conocimiento: ${val('problemGap')}\nPlanteamiento integrado: ${val('problemIntegrated')}\nOrientación de la pregunta: ${val('questionType')}\nPregunta de investigación: ${val('researchQuestion')}\nJustificación: ${val('questionRationale')}\n\nSIGUIENTE ACTIVIDAD (FUERA DEL JUEGO)\nEntra al foro del Módulo 3 en Canvas. Allí selecciona Bancolombia o Banco de Bogotá, analiza dos piezas comunicativas reales y recientes, publica el aporte principal en tres bloques y realiza dos réplicas críticas a compañeros diferentes.\n\nFUENTES DEL CASO GUIADO DE PRÁCTICA · BANCO CAJA SOCIAL\nhttps://www.bancocajasocial.com/comunicaciones/prueba-tener-un-banco-amigo/\nhttps://www.bancocajasocial.com/comunicaciones/un-banco-amigo-empresarios/\nhttps://www.bancocajasocial.com/informacion-de-interes/terminos-y-condiciones-uso-whatsapp/\nhttps://www.bancocajasocial.com/informacion-de-interes/preguntas-frecuentes/preguntas-frecuentes-de-mis-productos/\n\nNota metodológica: los fragmentos se usan como evidencia para el análisis textual. No permiten demostrar por sí solos la comprensión, las opiniones ni los efectos en los destinatarios. Esas afirmaciones requieren datos y procedimientos adicionales. Este cuaderno recoge únicamente el trabajo de práctica realizado en el juego; no equivale a la entrega del foro.`;
+ const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Cuaderno_consultor_linguistico_modulo_3.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ document.getElementById('savedFinal').classList.remove('hidden');
+}
+
+const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}},KEY='lexia_m3',FIELDS=['name','syntaxNote','finalSyntax','semanticNote','finalSemantic','critical','sourceLog','diagEvidence','diagScope','problemSituation','problemDelimitation','problemGap','problemIntegrated','questionType','researchQuestion','questionRationale'];let cur=0,okq={};
+function av(k){const l=k==='l',sk=l?'#f4c9a5':'#d9a477',sh=l?'#2fa37a':'#1769aa',h=l?'#39251e':'#171b25';return `<svg viewBox="0 0 100 150" aria-hidden="true"><ellipse cx="50" cy="145" rx="29" ry="4" fill="#0003"/><path d="M28 92h44l9 48H19z" fill="${sh}" stroke="#0e2a47" stroke-width="3"/><path d="M39 90l11 16 11-16" fill="#f2b93b"/><rect x="42" y="72" width="16" height="23" rx="7" fill="${sk}"/><circle cx="50" cy="48" r="28" fill="${sk}" stroke="#0e2a47" stroke-width="3"/><path d="${l?'M22 49Q17 7 52 13Q83 13 78 52L68 38Q49 24 29 42Z':'M22 45Q19 12 50 12Q81 12 78 46L69 36Q49 26 30 38Z'}" fill="${h}"/><circle cx="40" cy="51" r="2.5" fill="#0e2a47"/><circle cx="60" cy="51" r="2.5" fill="#0e2a47"/><path d="M42 64q8 7 16 0" fill="none" stroke="#0e2a47" stroke-width="2.5" stroke-linecap="round"/>${l?'':'<circle cx="40" cy="51" r="8" fill="none" stroke="#0e2a47" stroke-width="2"/><circle cx="60" cy="51" r="8" fill="none" stroke="#0e2a47" stroke-width="2"/>'}<path d="M19 105l-8 28m70-28 8 28" stroke="${sk}" stroke-width="9" stroke-linecap="round"/></svg>`}
+const OFFICE='<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a9a"/><stop offset="1" stop-color="#0e2a47"/></linearGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ee"/><stop offset="1" stop-color="#f6d58a"/></linearGradient></defs><rect width="800" height="300" fill="url(#w)"/><rect x="560" y="30" width="200" height="140" rx="8" fill="url(#sk)" stroke="#0e2a47" stroke-width="5"/><path d="M570 170V120h28v-20h30v50h22v-35h34v55h24v-45h30v50" fill="#0e2a47" opacity=".75"/><path d="M660 30v140M560 100h200" stroke="#0e2a47" stroke-width="4"/><rect x="300" y="40" width="230" height="120" rx="8" fill="#f4f9fc" stroke="#0e2a47" stroke-width="5"/><g font-family="Trebuchet MS,Arial" font-weight="800" font-size="13" fill="#0e2a47"><text x="415" y="66" text-anchor="middle">LA ARQUITECTURA DEL MENSAJE</text><rect x="318" y="82" width="62" height="28" rx="6" fill="#f2b93b"/><text x="349" y="101" text-anchor="middle">Prueba</text><rect x="394" y="82" width="62" height="28" rx="6" fill="#1769aa"/><text x="425" y="101" text-anchor="middle" fill="#fff">tener</text><rect x="470" y="82" width="46" height="28" rx="6" fill="#2fa37a"/><text x="493" y="101" text-anchor="middle" fill="#fff">…</text><path d="M349 114v14h144v-14M425 128v12" stroke="#0e2a47" stroke-width="3" fill="none"/><text x="415" y="152" text-anchor="middle" font-size="11">forma + sentido</text></g><rect y="250" width="800" height="50" fill="#08183a"/><rect x="40" y="262" width="720" height="6" fill="#1769aa" opacity=".5"/><rect x="520" y="226" width="250" height="14" rx="4" fill="#9b674b"/><rect x="540" y="240" width="10" height="40" fill="#6d4630"/><rect x="740" y="240" width="10" height="40" fill="#6d4630"/><circle cx="740" cy="204" r="22" fill="#2fa37a"/><rect x="734" y="210" width="12" height="16" fill="#6d4630"/></svg>';
+
+const SCENES={
+ archive:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#102f52"/><path d="M0 240H800V300H0Z" fill="#081b32"/><g stroke="#efbd50" stroke-width="5"><path d="M70 55H310V228H70Z" fill="#1b5684"/><path d="M90 85H290M90 125H290M90 165H290" opacity=".8"/><path d="M95 55V228M175 55V228M255 55V228" opacity=".5"/></g><g fill="#fff4d4" stroke="#0b2540" stroke-width="4"><rect x="105" y="92" width="55" height="28" rx="5"/><rect x="185" y="132" width="55" height="28" rx="5"/><rect x="105" y="174" width="55" height="28" rx="5"/></g><path d="M430 72h250v145H430z" fill="#f7fbff" stroke="#efbd50" stroke-width="7"/><path d="M460 108h185M460 140h155M460 172h170" stroke="#1769aa" stroke-width="9" stroke-linecap="round"/><circle cx="660" cy="62" r="28" fill="#efbd50"/><path d="M647 62h26M660 49v26" stroke="#0b2540" stroke-width="5"/></svg>`,
+ lab:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#103456"/><path d="M0 250H800V300H0Z" fill="#071a31"/><rect x="410" y="38" width="300" height="170" rx="12" fill="#eaf5fb" stroke="#efbd50" stroke-width="7"/><path d="M440 82H675M440 112H620M440 142H660" stroke="#1769aa" stroke-width="8" stroke-linecap="round"/><g fill="#efbd50" stroke="#0b2540" stroke-width="5"><circle cx="125" cy="95" r="48"/><circle cx="125" cy="95" r="22" fill="#1769aa"/><path d="M160 130l54 54" stroke-width="15" stroke-linecap="round"/></g><path d="M270 205l60-90 60 90Z" fill="#2b8b91" stroke="#efbd50" stroke-width="5"/><circle cx="330" cy="158" r="12" fill="#fff4d4"/></svg>`,
+ workshop:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#102d4d"/><path d="M0 250H800V300H0Z" fill="#081a30"/><rect x="360" y="35" width="365" height="185" rx="10" fill="#f5f8fb" stroke="#efbd50" stroke-width="7"/><g fill="#1769aa"><rect x="390" y="65" width="90" height="48" rx="7"/><rect x="500" y="65" width="90" height="48" rx="7"/><rect x="610" y="65" width="85" height="48" rx="7"/></g><g stroke="#0b2540" stroke-width="5" fill="none"><path d="M435 113v35h220v-35M545 148v30"/></g><path d="M70 65h210v155H70Z" fill="#1b5684" stroke="#efbd50" stroke-width="6"/><path d="M95 98h160M95 132h120M95 166h145" stroke="#fff4d4" stroke-width="8" stroke-linecap="round"/><circle cx="280" cy="65" r="24" fill="#efbd50"/></svg>`,
+ observatory:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#102b4b"/><circle cx="625" cy="82" r="48" fill="#efbd50"/><g fill="#fff4d4"><circle cx="90" cy="45" r="3"/><circle cx="210" cy="70" r="4"/><circle cx="360" cy="38" r="3"/><circle cx="480" cy="92" r="3"/><circle cx="740" cy="175" r="4"/></g><path d="M0 245Q170 190 340 245T800 240V300H0Z" fill="#081a30"/><circle cx="365" cy="145" r="80" fill="#eaf5fb" stroke="#efbd50" stroke-width="7"/><path d="M365 78V212M298 145H432" stroke="#1769aa" stroke-width="5"/><path d="M365 95l20 50-20 50-20-50Z" fill="#efbd50" stroke="#0b2540" stroke-width="4"/><path d="M510 205l85-85 85 85" fill="none" stroke="#5ca7d1" stroke-width="12" stroke-linecap="round"/></svg>`,
+ council:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#102f52"/><path d="M0 240H800V300H0Z" fill="#081a30"/><rect x="300" y="35" width="440" height="175" rx="12" fill="#f7fbff" stroke="#efbd50" stroke-width="7"/><g fill="#1769aa" stroke="#0b2540" stroke-width="4"><rect x="335" y="70" width="105" height="95" rx="8"/><rect x="465" y="70" width="105" height="95" rx="8"/><rect x="595" y="70" width="105" height="95" rx="8"/></g><g fill="#efbd50"><circle cx="387" cy="99" r="17"/><circle cx="517" cy="99" r="17"/><circle cx="647" cy="99" r="17"/></g><g stroke="#fff4d4" stroke-width="7" stroke-linecap="round"><path d="M360 137h54M490 137h54M620 137h54"/></g><path d="M80 210Q170 165 260 210" fill="none" stroke="#efbd50" stroke-width="9"/><circle cx="170" cy="185" r="36" fill="#2b8b91" stroke="#efbd50" stroke-width="6"/></svg>`,
+ review:`<svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="300" fill="#102d4d"/><path d="M0 245H800V300H0Z" fill="#081a30"/><rect x="80" y="45" width="260" height="165" rx="12" fill="#f7fbff" stroke="#efbd50" stroke-width="7"/><rect x="460" y="45" width="260" height="165" rx="12" fill="#f7fbff" stroke="#efbd50" stroke-width="7"/><g stroke="#1769aa" stroke-width="9" stroke-linecap="round"><path d="M115 90h170M115 125h130M115 160h150M495 90h170M495 125h130M495 160h150"/></g><g fill="#2b8b91" stroke="#efbd50" stroke-width="5"><circle cx="210" cy="225" r="28"/><circle cx="590" cy="225" r="28"/></g><path d="M240 225H560" stroke="#efbd50" stroke-width="7" stroke-dasharray="12 10"/><path d="M550 212l15 13-15 13" fill="none" stroke="#efbd50" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+document.querySelectorAll('.scene-wrap').forEach(w=>{
+ w.querySelectorAll('.character,.scene-art').forEach(x=>x.remove());
+ const art=SCENES[w.dataset.scene]||OFFICE;
+ w.insertAdjacentHTML('afterbegin',art+'<div class="chars">'+av('l')+av('n')+'</div>');
+});
+document.querySelectorAll('.dialogue').forEach(d=>{const n=d.querySelector('strong').textContent.trim(),p=d.querySelector('.portrait');p.innerHTML=av(n=='Nico'?'n':'l');if(n=='Nico')d.classList.add('nn')});
+document.querySelectorAll('.choices').forEach(c=>{const a=[...c.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));c.insertBefore(a[j],a[i]);c.insertBefore(a[i],a[j]);a.splice(0,a.length,...c.children)}});
+function saveAll(){const d={n:cur,f:{},q:okq};FIELDS.forEach(i=>{const e=document.getElementById(i);if(e)d.f[i]=e.value});LS.s(KEY,JSON.stringify(d))}
+let mute=false,AC;function tone(f,d,t,v,a){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+(a||0);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.07,T);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d)}catch(e){}}
+document.querySelector('.top').insertAdjacentHTML('beforeend','<button id="mu" class="secondary" type="button">Sonido: sí</button>');document.getElementById('mu').onclick=e=>{mute=!mute;e.target.textContent=mute?'Sonido: no':'Sonido: sí'};
+function go(n){cur=n;document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));const sc=document.getElementById('s'+n);sc.classList.remove('hidden');document.getElementById('bar').style.width=(n/(total-1)*100)+'%';const h=sc.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo({top:0,behavior:'smooth'});tone(520,.08,'triangle');saveAll()}
+function answer(q,correct,feedbackId,nextId,correctText,wrongText){const chosen=document.querySelector('input[name="'+q+'"]:checked'),box=document.getElementById(feedbackId);box.classList.remove('hidden');if(!chosen){box.className='feedback';box.textContent='Selecciona una respuesta antes de continuar.';return}
+if(chosen.value===correct){box.className='feedback good';box.textContent=correctText;document.getElementById(nextId).disabled=false;okq[q]=nextId;tone(660,.15);tone(880,.3,'sine',.07,.1);saveAll()}else{box.className='feedback';box.textContent=wrongText;tone(200,.3,'sawtooth',.04)}}
+document.addEventListener('input',saveAll);
+(function(){let d;try{d=JSON.parse(LS.g(KEY)||'null')}catch(e){}if(!d)return;for(const i in d.f){const e=document.getElementById(i);if(e&&d.f[i])e.value=d.f[i]}okq=d.q||{};for(const q in okq){const b=document.getElementById(okq[q]);if(b)b.disabled=false}if(d.n>0&&d.n<total)go(d.n)})();
+</script>
+</body></html>
